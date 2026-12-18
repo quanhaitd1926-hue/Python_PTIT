@@ -1,23 +1,15 @@
-class Rectangle:
-    def __init__(self, length: int, width: int, colorr: str):
-        if length <= 0 or width <= 0:
-            print("INVALID")
-            raise SystemExit
-        
-        self.length = length
-        self.width = width
-        self.colorr = colorr
+import sys
 
-    def perimeter(self):
-        return 2 * (self.length + self.width)
+l, w, color = input().split()
+l = int(l)
+w = int(w)
+if l <= 0 or w <= 0: print("INVALID")
+else:
+	print(f"{(l + w) * 2} {l * w} {color.capitalize()}")
 
-    def area(self):
-        return self.length * self.width
-
-    def color(self):
-        return self.colorr.capitalize()
-
+sys.exit()
 if __name__ == '__main__':
     arr = input().split()
-    r = Rectangle(int(arr[0]), int(arr[1]), str(arr[2]))
+    r = Rectangle(int(arr[0]), int(arr[1]), int(arr[2]))
     print('{} {} {}'.format(r.perimeter(), r.area(), r.color()))
+
